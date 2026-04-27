@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Hari Valentine</title>
+    <style>
+        /* Desain Tema Biru */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #a2c2e1, #1e3a8a);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 100px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #ef4444;
+            color: white;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Halaman Sukses */
+        #success-msg {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="questionArea">
+            <h1>Selamat Hari Valentine! 💙</h1>
+            <p>Mau kah kamu top up-kan saya diamond?</p>
+            
+            <div class="btn-group">
+                <button id="yesBtn" onclick="celebrate()">Mau!</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Nggak</button>
+            </div>
+        </div>
+
+        <div id="success-msg">
+            <h1>Yeeay! Terima Kasih! 💎</h1>
+            <p>Ditunggu ya diamond-nya di akun saya!</p>
+            <div style="font-size: 50px;">🎮✨</div>
+        </div>
+    </div>
+
+    <audio id="happyMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionArea = document.getElementById('questionArea');
+        const successMsg = document.getElementById('success-msg');
+        const music = document.getElementById('happyMusic');
+
+        let yesSize = 1;
+
+        // Fungsi menggerakkan tombol NO secara acak
+        function moveButton() {
+            // Memulai musik saat user mulai berinteraksi
+            music.play();
+
+            // Kalkulasi posisi acak
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Memperbesar tombol YES setiap kali NO dihindari
+            yesSize += 0.3;
+            yesBtn.style.transform = `scale(${yesSize})`;
+        }
+
+        // Fungsi saat tombol YES ditekan
+        function celebrate() {
+            questionArea.style.display = 'none';
+            successMsg.style.display = 'block';
+            
+            // Opsional: ganti musik jadi lebih ceria jika ada
+            alert("Terima kasih sudah menjadi orang baik! Ditunggu DM-nya! 💙");
+        }
+    </script>
+</body>
+  </html>
+          
